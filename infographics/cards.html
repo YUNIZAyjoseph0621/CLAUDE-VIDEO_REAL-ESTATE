@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Ten sales rules for property</title>
+<style>
+@font-face{font-family:PJ;src:url(../assets/plus-jakarta-sans-latin-wght-normal.woff2);font-weight:200 800}
+@page{size:1080px 1350px;margin:0}
+:root{--navy:#1b2048;--indigo:#333f7a;--sky:#90c4ee;--pale:#cfe5f8;--sun:#ffd062;--brick:#c4573a;--green:#3f8360}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:500 32px/1.4 PJ,sans-serif;color:var(--navy);-webkit-print-color-adjust:exact}
+.card{width:1080px;height:1350px;padding:64px 64px 40px;display:flex;flex-direction:column;overflow:hidden;position:relative;break-after:page;background:var(--pale)}
+.card.dark{background:var(--navy);color:#fff}.card.sun{background:var(--sun)}.card.sky{background:var(--sky)}
+header{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+header b{font-size:190px;line-height:.8;font-weight:800;letter-spacing:-.05em}
+.dark header b{color:var(--sun)}
+h1,h2{margin:0;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2{font-size:62px}
+.lead{text-wrap:pretty;margin:34px 0 32px;font-size:34px;line-height:1.42}
+.ex{flex:1;background:#fff;color:var(--navy);border-radius:36px;padding:38px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.ex h3{margin:0;font-size:30px;line-height:1.3;font-weight:800}
+.ex p{margin:0}
+footer{margin-top:24px;font-size:24px;display:flex;justify-content:space-between;opacity:.85}
+small{font-size:26px;line-height:1.35;display:block}
+.big{font-size:44px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.box{border-radius:26px;padding:28px 32px}
+.p{background:var(--pale)}.n{background:var(--navy);color:#fff}.s{background:var(--sun)}.k{background:var(--sky)}
+.lab{font-weight:800;font-size:28px;margin-bottom:8px!important}
+.row{display:grid;gap:20px}.two{grid-template-columns:1fr 1fr}
+svg{display:block}
+/* cover */
+#cover{padding:60px 64px 0;background:var(--sky)}
+#cover h1{font-size:88px}#cover>p{margin:18px 0 28px;font-size:34px;font-weight:600}
+.tower{flex:1;background:var(--navy);margin:0 40px;border-radius:14px 14px 0 0;padding:26px 30px 0;display:grid;grid-template-rows:repeat(10,1fr);gap:11px;position:relative;z-index:1}
+.fl{display:grid;grid-template-columns:78px 1fr;gap:12px}
+.fl>*{display:flex;align-items:center;border-radius:8px}
+.fl b{background:var(--sun);color:var(--navy);justify-content:center;font-size:38px;font-weight:800}
+.fl span{background:var(--indigo);color:#fff;padding:0 26px;font-size:33px;font-weight:700}
+.ground{background:var(--green);margin:0 -64px;height:104px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;z-index:2}
+/* bits */
+table{border-collapse:collapse;width:100%;font-size:29px;line-height:1.25}td,th{padding:19px 12px;text-align:left;border-bottom:3px solid var(--pale)}th{font-weight:800;white-space:nowrap}td:first-child{font-weight:700}
+.win{background:var(--sun);font-weight:800}
+.tl{flex:1;align-content:stretch;display:grid;grid-template-columns:170px 1fr;gap:0 30px}.tl .t{font-weight:800;text-align:right;padding-top:20px;line-height:1.2}
+.tl .m{border-left:8px solid var(--sky);padding:0 0 30px 34px;position:relative}.tl .m::before{content:"";position:absolute;left:-19px;top:26px;width:30px;height:30px;border-radius:50%;background:var(--navy)}
+.tl .m p{background:var(--pale);border-radius:6px 24px 24px 24px;padding:18px 26px;font-size:31px;line-height:1.38}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative}.steps::before{content:"";position:absolute;left:10%;right:10%;top:31px;height:8px;background:currentColor;opacity:.35}
+.steps span{text-align:center;font-size:25px;font-weight:700;line-height:1.2;position:relative}.steps i{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;margin:0 auto 12px;background:var(--sun);color:var(--navy);font-style:normal;font-weight:800;font-size:32px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:9px;margin:16px 0}.dots i{aspect-ratio:1;border-radius:50%;background:#b3bdcc}.dots i.y{background:var(--green)}
+.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ck div{border-radius:22px;background:var(--pale);text-align:center;padding:18px 6px;font-weight:700;font-size:27px;line-height:1.25}.ck svg{margin:0 auto 8px}.ck .no{background:var(--brick);color:#fff}
+.time{display:flex;gap:8px}.time div{border-radius:18px;padding:22px 10px;text-align:center;font-weight:800;font-size:38px}
+</style><body><script>
+const foot='<footer><span>Adapted from Russ Ruffino’s sales rules</span><span>Illustrative example</span></footer>';
+const tick='<svg width="64" height="64" viewBox="0 0 64 64"><path d="M14 34l13 13 24-28" fill="none" stroke="#3f8360" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const dots=(n,y)=>`<div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<y?'y':''}"></i>`).join('')}</div>`;
+const steps='<div class="steps">'+['Needs','Budget','Shortlist','Viewing','Follow-up'].map((s,i)=>`<span><i>${i+1}</i>${s}</span>`).join('')+'</div>';
+const house=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M20 70H200V190H20Z" fill="#fff"/><path d="M0 80L110 0L220 80Z" fill="#c4573a"/><path d="M90 120H130V190H90Z" fill="#1b2048"/><path d="M40 105H72V137H40ZM148 105H180V137H148Z" fill="#90c4ee"/></g>`;
+const R=[
+['Keep your offer simple','','State who you help and how in one clear sentence. An offer that needs three paragraphs to explain makes every later step harder.',
+`<div><p class="lab">Too much to follow</p><div class="box p" style="font-size:28px;color:#4a5373">“I’m a negotiator covering many projects, new launches and subsale, for own stay or investment, and I can also assist with viewings, loan matters, paperwork and various other property services…”</div></div>
+<svg width="70" height="64" viewBox="0 0 70 64" style="margin:0 auto"><path d="M35 4V54M12 34L35 57L58 34" fill="none" stroke="#1b2048" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><p class="lab">Clear in one sentence</p><div class="box s big" style="font-size:50px">“I help first-time buyers in Cyberjaya find a new home they can afford.”</div></div>`],
+['Define your ideal client','dark','Do not advertise to everyone who has the problem. Describe how your ideal client lives with it day to day, so they recognise themselves.',
+`<svg viewBox="0 0 860 430" width="100%"><circle cx="215" cy="215" r="213" fill="#cfe5f8"/><circle cx="215" cy="262" r="152" fill="#90c4ee"/><circle cx="215" cy="318" r="84" fill="#ffd062"/>
+<g stroke="#1b2048" stroke-width="4"><path d="M215 55H480M215 162H480M215 318H480"/></g><g fill="#1b2048"><circle cx="215" cy="55" r="9"/><circle cx="215" cy="162" r="9"/><circle cx="215" cy="318" r="9"/>
+<g font-size="31" font-weight="600"><text x="498" y="66">Everyone buying</text><text x="498" y="173">First-time buyers</text><text x="498" y="292" font-weight="800">Young couple renting</text><text x="498" y="332" font-weight="800">in Puchong, working</text><text x="498" y="372" font-weight="800">in Cyberjaya</text></g></g></svg>
+<div><p class="lab">The ad that speaks to them</p><div class="box s big" style="font-size:40px">“Still paying rent in Puchong and sitting in traffic to Cyberjaya every morning?”</div></div>`],
+['Build trust before the call','sun','Let people learn from you first. A focused 35-minute webinar can show your expertise, explain why earlier attempts failed and give a reason to talk.',
+`<h3>A 35-minute webinar: “Buying your first home in Sepang”</h3>
+<div class="time"><div class="k" style="flex:10">10 min</div><div class="n" style="flex:15">15 min</div><div class="s" style="flex:10">10 min</div></div>
+<div class="row" style="gap:28px">
+<div><p class="lab">First 10 minutes: establish authority</p><p>Introduce yourself and walk through the areas and projects you know well.</p></div>
+<div><p class="lab">Next 15 minutes: explain what went wrong</p><p>“Many buyers choose the house first and check their loan eligibility last.”</p></div>
+<div><p class="lab">Last 10 minutes: give a reason to speak</p><p>“Book a call and we’ll work out your comfortable price range together.”</p></div></div>`],
+['Follow one consistent process','','A prospect’s mood should not change how you work. Take the eager buyer and the casual browser through the same steps, every time.',
+`<div class="box n"><p class="big" style="font-size:36px;margin-bottom:26px">“I want to book today.”</p>${steps}</div>
+<div class="box k"><p class="big" style="font-size:36px;margin-bottom:26px">“I’m just looking around.”</p>${steps}</div>
+<p>The eager buyer still gets a budget check before booking. The browser still gets a proper shortlist and a follow-up.</p>`],
+['Support their due diligence','sky','When a prospect is weighing up alternatives, do not get defensive. Compare reviews, track records and results side by side with them.',
+`<h3>“You’re considering three projects. Let’s compare them together.”</h3>
+<table><tr><th></th><th>Yours</th><th>Project B</th><th>Project C</th></tr>
+<tr><td>Developer’s past handovers</td><td class="win">On time</td><td class="win">On time</td><td>One late</td></tr>
+<tr><td>Resident reviews</td><td class="win">Mostly good</td><td>Mixed</td><td>Few so far</td></tr>
+<tr><td>Drive to their office</td><td>25 min</td><td class="win">15 min</td><td>35 min</td></tr>
+<tr><td>Maintenance fee</td><td>Medium</td><td>High</td><td class="win">Low</td></tr></table>
+<p>Yellow marks the strongest option in each row. Showing where others win makes your advice easier to trust.</p>`],
+['Find the one real obstacle','','Rather than pitch for another 20 minutes, ask exactly what information is missing. Then resolve that one point.',
+`<div class="ck"><div>${tick}Location</div><div>${tick}Layout</div><div>${tick}Price</div><div class="no"><svg width="64" height="64" viewBox="0 0 64 64"><text x="32" y="53" text-anchor="middle" font-size="60" font-weight="800" fill="#fff">?</text></svg>Monthly cost</div></div>
+<div class="row"><div class="box n" style="margin-right:90px"><p class="lab">You ask</p><p>“What information do you still need before you can decide?”</p></div>
+<div class="box k" style="margin-left:90px"><p class="lab">They answer</p><p>“I like the unit. I just don’t know the full monthly cost.”</p></div>
+<div class="box s"><p class="lab">You resolve it</p><p>Prepare one page showing the estimated instalment, maintenance fee and other regular costs.</p></div></div>`],
+['Put client results before the sale','dark','Care more about the outcome than the commission. If another company would serve someone better, say so.',
+`<svg viewBox="0 30 860 370" width="100%"><rect y="30" width="860" height="370" rx="26" fill="#90c4ee"/><path d="M0 310H860V374a26 26 0 0 1-26 26H26a26 26 0 0 1-26-26Z" fill="#3f8360"/>
+<path d="M52 90H182V320H52Z" fill="#1b2048"/><g fill="#ffd062"><path d="M72 112h28v32h-28zM134 112h28v32h-28zM72 168h28v32h-28zM134 168h28v32h-28zM72 224h28v32h-28zM134 224h28v32h-28z"/></g>
+${house(664,158,.84)}
+<path d="M421 48H439V340H421Z" fill="#1b2048"/><path d="M250 76H462V146H250L215 111Z" fill="#fff"/><path d="M398 172H604L640 207L604 242H398Z" fill="#ffd062"/>
+<g font-size="32" font-weight="800" fill="#1b2048"><text x="262" y="122">My project</text><text x="414" y="218">Better fit</text></g></svg>
+<div><p class="lab">The client needs a home for a parent who uses a wheelchair</p><div class="box s big" style="font-size:37px">“My project is all high-rise. A single-storey home with another agency would suit your mother better.”</div></div>
+<p>You lose a sale but earn a client’s trust.</p>`],
+['Stay in touch after booking','sun','Do not go silent once an appointment is set. Use the 24 to 48 hours before it to answer questions, share success stories and give reasons to attend.',
+`<h3>Messages before a Saturday viewing</h3><div class="tl">
+<div class="t">48 hours before</div><div class="m"><p>“Your viewing is confirmed for Saturday, 11 am. Here’s the location pin.”</p></div>
+<div class="t">36 hours before</div><div class="m"><p>“Buyers often ask about parking, fees and completion date. Here are the answers.”</p></div>
+<div class="t">24 hours before</div><div class="m"><p>Share a past buyer’s story, with their permission.</p></div>
+<div class="t">Same morning</div><div class="m" style="padding-bottom:0"><p>“See you at 11. I’ve arranged for us to see the corner unit you liked.”</p></div></div>`],
+['Fix the message, then scale','','Raising the budget on a mediocre ad only buys more of the wrong enquiries. First make sure it speaks directly to your best buyers.',
+`<div class="row two" style="gap:28px"><div class="box p"><p class="lab">Vague ad</p><p style="min-height:180px">“New launch! Best price! PM now!”</p>${dots(40,4)}<p><b>40 enquiries,<br>4 good fits (green)</b></p></div>
+<div class="box s"><p class="lab">Specific ad</p><p style="min-height:180px">“Working in Cyberjaya? See 3-bedroom homes near your office.”</p>${dots(20,12)}<div style="height:73px"></div><p><b>20 enquiries,<br>12 good fits (green)</b></p></div></div>
+<p><b>What to do:</b> run both ads on the same small budget. Increase spending only on the one that brings the right buyers.</p>`],
+['Sell the transformation','sky','Nobody wants another 50 hours of video or a pile of brochures. People want someone who will help them solve the problem.',
+`<svg viewBox="0 0 860 330" width="100%"><rect width="350" height="330" rx="26" fill="#cfe5f8"/><rect x="510" width="350" height="330" rx="26" fill="#ffd062"/>
+<g stroke="#1b2048" stroke-width="4" fill="#fff"><path d="M88 236L270 220L276 262L92 278Z"/><path d="M80 198H262V238H80Z"/><path d="M94 152L278 162L275 202L92 192Z"/><path d="M82 118H264V156H82Z"/><path d="M100 74L272 82L270 120L98 112Z"/></g>
+<path d="M382 165H470M440 132L474 165L440 198" fill="none" stroke="#1b2048" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+${house(545,70,1)}<g fill="none" stroke="#1b2048" stroke-width="13"><circle cx="797" cy="170" r="24"/><path d="M797 194V278M797 246H823M797 272H823"/></g></svg>
+<div class="row two" style="gap:28px"><div><p class="lab">Information</p><p>“I’ll send you all the brochures and floor plans.”</p></div><div><p class="lab">Transformation</p><p>“I’ll guide you from renting to holding your own keys.”</p></div></div>
+<div class="box n"><p class="lab">Make it concrete</p><p>Name the steps you’ll be there for: unit selection, loan application, SPA signing and key collection.</p></div>`]];
+document.body.insertAdjacentHTML('beforeend',`<section class="card" id="cover"><h1>10 sales rules for property professionals</h1><p>One principle and one worked example for each.</p><div class="tower">${R.map((r,i)=>`<div class="fl"><b>${i+1}</b><span>${r[0]}</span></div>`).join('')}</div><div class="ground">Adapted from Russ Ruffino’s sales rules. Property examples are illustrative.</div></section>`+
+R.map((r,i)=>`<section class="card ${r[1]}"><header><b>${i+1}</b><h2>${r[0]}</h2></header><p class="lead">${r[2]}</p><div class="ex">${r[3]}</div>${foot}</section>`).join(''));
+</script></body></html>
