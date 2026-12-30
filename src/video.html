@@ -116,7 +116,7 @@ S[7]=t=>{
   return `<svg x="0" y="0" width="319" height="318.5" viewBox="0 0 319 318.5">${photo(2.49947,328.97/2.49947,36.54/2.49947,mix(1.012,1.09,out(p(t,49,11))),190,140)}</svg>`+
   R(-1,318,321,252,NAVY)+`<text x="159.5" y="351" font-size="15.5" ${mid} fill="${SUN}">${spans}</text>`+
   row('Connecting People',390,26.5,a,'#fff')+row('Through Properties',421,26.5,a+.75,'#fff')+
-  row(`${cfg.name}, ${cfg.ren.replace('[YOUR ','[')}`,457,16.5,a+1.5,'#fff')+row(cfg.agency,480,16.5,a+1.65,'#fff')+row(`WhatsApp ${cfg.whatsapp}`,503,16.5,a+1.8,'#fff');
+  row(`${cfg.name}, ${cfg.ren.replace('[YOUR ','[')}`,457,16.5,a+1.5,'#fff')+(cfg.agency?row(cfg.agency,480,16.5,a+1.65,'#fff'):'')+row(`WhatsApp ${cfg.whatsapp}`,cfg.agency?503:481,16.5,a+1.8,'#fff');
 };
 function seek(t){
   let h='';

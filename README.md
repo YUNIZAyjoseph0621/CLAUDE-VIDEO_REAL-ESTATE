@@ -6,7 +6,7 @@
 - `output/meet-ys-no-voice.mp4`: music and effects only, for recording your own voice over
 - `output/meet-ys.srt`: subtitles
 
-Edit `config.json` for the REN number, agency and WhatsApp, then run `./build.sh`.
+Edit `config.json` for the REN number, agency and WhatsApp, then run `./build.sh`. A blank agency is left out.
 The script and timing live in `src/audio.py`, the animated scenes in `src/video.html`.
 
 `build.sh` uses the generated files in `build/`; on a fresh clone run
