@@ -1,0 +1,133 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:PJ;src:url(../assets/plus-jakarta-sans-latin-wght-normal.woff2);font-weight:200 800}
+html,body{margin:0;background:#cfe5f8;overflow:hidden}
+svg{display:block;width:1080px;height:1920px;font-family:PJ;font-weight:700;fill:#1b2048}
+</style>
+<svg id="v" viewBox="0 0 319 567.12" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Everything is a pure function of time: seek(t) draws the frame at t seconds.
+// Coordinates are storyboard panel units (319 x 567).
+const NAVY='#1b2048',INDIGO='#333f7a',SKY='#90c4ee',PALE='#cfe5f8',SUN='#ffd062',BRICK='#c4573a',GREEN='#3f8360';
+const START=[0,5,17,25,33,38,43,49,60.5], CUT=.5;
+let C,cfg;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-(1-x)**3, io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+const back=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2;
+const mix=(a,b,x)=>a+(b-a)*x;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const g=(s,tr='',o=1)=>`<g transform="${tr}" opacity="${o}">${s}</g>`;
+const pop=(s,x,y,k)=>k<=0?'':g(s,`translate(${x} ${y}) scale(${k})`);
+const T=(s,x,y,z,o='')=>`<text x="${x}" y="${y}" font-size="${z}" ${o}>${esc(s)}</text>`;
+const R=(x,y,w,h,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
+const bg=f=>R(-1,-1,321,570,f);
+// lines rise and fade in one after another
+const title=(lines,x,y,z,lh,t,a,col=NAVY)=>lines.map((l,i)=>{const k=out(p(t,a+i*.12,.5));return g(T(l,x,y+i*lh,z,`fill="${col}" letter-spacing="-.2"`),`translate(0 ${(1-k)*14})`,k)}).join('');
+// portrait plate; s,dx,dy place it as framed in the storyboard, z zooms about (cx,cy)
+const photo=(s,dx,dy,z,cx,cy)=>`<g transform="translate(${cx} ${cy}) scale(${z}) translate(${-cx} ${-cy}) translate(${dx} ${dy}) scale(${1/s})"><image href="../assets/portrait.jpg" x="-328.3" y="-36.2" width="796.6" height="793.8" preserveAspectRatio="none"/></g>`;
+
+const S=[];
+S[0]=t=>{
+  const k=out(p(t,.45,.6));
+  return photo(1,0,0,mix(1,1.13,io(p(t,0,5.5))*.5+p(t,0,5.5)*.5),150,255)+
+  g(R(15,425,289,122,NAVY,11)+title(['Looking for New','Property','Developments?'],33.5,466,24.5,30,t,.7,'#fff'),`translate(0 ${(1-k)*160})`);
+};
+const PIN={sepang:[159,493,'Sepang'],cyberjaya:[42,310,'Cyberjaya'],warisan:[130,398,'Kota Warisan'],putrajaya:[130,275,'Putrajaya'],labu:[209,439,'Labu'],jenderam:[155,352,'Jenderam Hilir'],puchong:[74,206,'Puchong'],kl:[116,113,'KL & Klang Valley']};
+S[1]=t=>{
+  const d=io(p(t,5,1.6)), sea=Math.sin(t*1.3)*2.5;
+  const line=(q,k)=>`<path d="${q}" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="${100*(1-k)}" ${k<=0?'opacity="0"':''}/>`;
+  let s=bg(PALE)+`<path d="M-8 224C${22+sea} 250 ${22-sea} 340 ${42+sea} 385S${112+sea} 500 131 575H-8Z" fill="${SKY}"/>`+
+   line('M163 575C163 545 163 525 159 493C153 455 131 440 130 398C130 385 150 372 155 352C165 318 156 296 130 275C100 252 82 232 74 206C68 190 112 150 116 113',d)+line('M130 398C150 418 180 426 209 439',io(p(t,6,.7)))+
+   title(['Where I can help'],19,46,25,30,t,5.1);
+  const ids=Object.keys(PIN);
+  ids.forEach((id,i)=>{
+    const [x,y,l]=PIN[id],a=C[id][0], k=back(p(t,a,.4)), nx=ids[i+1]?C[ids[i+1]][0]:17.5;
+    if(k<=0)return;
+    const act=out(p(t,a,.2))*(1-p(t,nx,.25)), rip=p(t,a,.8);
+    s+=`<circle cx="${x}" cy="${y}" r="${10+26*out(rip)}" fill="none" stroke="${NAVY}" stroke-width="2" opacity="${(1-rip)*.5}"/>`;
+    s+=pop(`<circle r="10.5" fill="${NAVY}"/><circle r="4.4" fill="${SUN}"/>`,x,y,k*(1+.25*act));
+    const o=out(p(t,a+.05,.3));
+    s+=g(T(l,0,6,17.5)+(id=='kl'?T('selected locations',0,26,13.5,'font-weight="600"'):''),`translate(${x+18.5+(id=="cyberjaya"?1:4)*act-(1-o)*8} ${id=='kl'?y-10:y}) scale(${1+(id=="cyberjaya"?0:.1)*act})`,o);
+  });
+  return s;
+};
+S[2]=t=>{
+  const a=C.yuniza[0]-.1,k=out(p(t,a,.55)),b=C.ys[1]-.35;
+  return photo(1.4052,-14.81/1.4052,37.14/1.4052,mix(1.02,1.09,p(t,17,8))+.03*io(p(t,b,.5)),130,270)+
+  g(R(15,438,289,110,'#fff',11)+title([cfg.name],33.5,480,29,30,t,a+.1)+title([cfg.title,cfg.ren],33.5,506,17,22.5,t,a+.3),`translate(0 ${(1-k)*150})`);
+};
+S[3]=t=>{
+  const rise=(a,h)=>(1-back(p(t,a,.9)))*h, sun=out(p(t,25.3,1.4));
+  const win=(L,a)=>L.map(([x,y],i)=>R(x,y,17,22,p(t,a+i*.11,.05)>0?SUN:'#2c3569')).join('');
+  const cloud=(x,y,s)=>g('<path d="M0 0h52a11 11 0 0 0 0-22a17 17 0 0 0-32-6a14 14 0 0 0-20 28z" fill="#fff" opacity=".75"/>',`translate(${x} ${y}) scale(${s})`);
+  const house=back(p(t,27.2,.7));
+  return bg(SKY)+`<circle cx="248" cy="${mix(330,167,sun)}" r="32" fill="${SUN}"/>`+cloud(20+(t-25)*3,168,.8)+cloud(228-(t-25)*2.5,232,.62)+
+  g(R(26,204,96.5,400,NAVY)+win([[41,222],[91,222],[66,261],[41,300],[91,300],[66,339],[41,378],[91,417]],27),`translate(0 ${rise(25.7,300)})`)+
+  g(R(133.5,269,77.5,340,INDIGO)+win([[146,287],[181,324],[146,361]],27.8).replaceAll('#2c3569','#475594'),`translate(0 ${rise(26.3,240)})`)+
+  g(R(176,385,111,97,'#fff')+`<path d="M163 392.5L231.5 335L299.5 392.5Z" fill="${BRICK}"/>`+R(218.5,426,28,56,NAVY)+R(188,409,20.5,22,SKY)+R(256.5,409,20.5,22,SKY),`translate(231 482) scale(${house}) translate(-231 -482)`,house>0?1:0)+
+  R(-1,481,321,90,GREEN)+
+  title(['New property','opportunities'],19,48.5,28,32,t,C.opps[0]-3.2);
+};
+S[4]=t=>{
+  const sh=out(p(t,33.2,.6)), ck=[34,34.6,35.2], cx=mix(180,0,out(p(t,35.3,.6)));
+  let s=bg('#fff')+title(['Property selection &','affordability','guidance'],19,48.5,27,32,t,33.2);
+  let sheet=R(30,172,176,250,PALE,13);
+  ck.forEach((a,i)=>{const y=216+i*59.5,k=out(p(t,a,.3));
+    sheet+=`<path d="M49 ${y}l10 10l18-20" fill="none" stroke="${NAVY}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="${100-100*k}" opacity="${k>0?1:0}"/>`+R(93,y-3.5,[93,74,93][i],8,'#6d9dc8',4)});
+  s+=g(sheet,`translate(0 ${(1-sh)*60})`,sh);
+  const key=(x,y,w,h,i)=>{const q=p(t,35.95+i*.17,.24),d=q>0&&q<1?Math.sin(q*Math.PI):0;return R(x+d,y+d,w-2*d,h-2*d,d>.2?SUN:SKY,5)};
+  s+=g(R(152,315,139,198,NAVY,11)+R(168.5,333,106,43,SUN,6)+T('RM',182,363,25)+
+   key(168.5,391,28,28,0)+key(207.5,391,28,28,2)+key(246.5,391,28,28,4)+key(168.5,430,28,28,3)+key(207.5,430,28,28,1)+key(246.5,430,28,67,6)+key(168.5,469,67,28,5),`translate(${cx} 0)`);
+  return s;
+};
+S[5]=t=>{
+  const th=io(p(t,38.7,1.5))*1.92, c=Math.cos(th),n=Math.sin(th), ex=76+167*c, light=p(th,.25,1.3);
+  const glide=1+.32*io(p(t,39.7,2.2))+1.1*(p(t,41.7,1.7)**2), fade=1-p(t,41.8,.5);
+  const room=R(76,181,167,308,SUN)+R(132,219,92,85,'#fff')+[[138,225],[181,225],[138,264.5],[181,264.5]].map(([x,y])=>R(x,y,38,34,SKY)).join('')+
+    R(96,370,127,119,BRICK)+R(109.5,352,100,61,'#e4876d',9);
+  const door=`<path d="M76 181L${ex} ${181-24*n}V${489+34*n}L76 489Z" fill="${c>0?'#dfeaf6':'#eaf2fb'}"/><circle cx="${76+150*c}" cy="${mix(345,365,n)}" r="6.5" fill="${NAVY}"/>`;
+  return bg(INDIGO)+g(R(-200,489,800,300,NAVY)+`<path d="M76 489H243L300 620H22Z" fill="${SUN}" opacity="${.36*light}"/>`+room+door,`translate(165 262) scale(${glide}) translate(-165 -262)`)+
+  g(title(['Project information','& exclusive','viewings'],19,48.5,27,32,t,38.2,'#fff'),'',fade);
+};
+S[6]=t=>{
+  const Y=[172,274,376,481], A=[44,45,46,47.1], L=['Choose & book','Loan application','Sign the SPA','Collect your keys'];
+  const w='fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"';
+  const I=[`<path d="M-12 0L0-10.5L12 0M-8.5-2V10.5H8.5V-2" ${w}/>`,
+   `<path d="M-11-4L0-11L11-4ZM-7-3V8M0-3V8M7-3V8M-12 11H12" ${w}/>`,
+   `<path d="M-9-13H9V13H-9ZM-4-5H4M-4 0H4M-4 5H4" ${w}/>`,
+   `<g transform="translate(-10 0)" fill="none" stroke="${NAVY}" stroke-width="4.4"><circle r="8"/><path d="M8 0H30V8M22 0V7"/></g>`];
+  let s=bg(PALE)+title(['With you throughout','the journey'],19,48.5,27,32,t,43.2);
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++){const a=A[i]+.35+j*(A[i+1]-A[i]-.35)/4;s+=pop(`<rect x="-2.8" y="-4" width="5.6" height="8" rx="2.8" fill="${NAVY}"/>`,59.5,Y[i]+34+j*(i==2?11.3:11.6),out(p(t,a,.15)))}
+  Y.forEach((y,i)=>{
+    const k=back(p(t,A[i],.45)),o=out(p(t,A[i]+.08,.35)),pu=i==3?1+.05*Math.sin(Math.max(0,t-47.6)*5):1;
+    s+=`<circle cx="59.5" cy="${y}" r="${i==3?35:28}" fill="#b9d8f2"/>`;
+    if(i==3){const q=p(t,A[3],.9);s+=`<circle cx="59.5" cy="${y}" r="${35+28*out(q)}" fill="none" stroke="${SUN}" stroke-width="4" opacity="${q>0?1-q:0}"/>`}
+    s+=pop(`<circle r="${i==3?35.5:28}" fill="${i==3?SUN:NAVY}"/>${I[i]}`,59.5,y,k*pu);
+    s+=g(T(L[i],108,y+7.5,21.5,`font-weight="${i==3?800:700}"`),`translate(${(1-o)*-12} 0)`,.28+.72*o);
+  });
+  return s;
+};
+S[7]=t=>{
+  const W=[['Committed,','committed'],['Professional,','professional'],['Reliable','reliable']];
+  const spans=W.map(([w,c])=>`<tspan opacity="${out(p(t,C[c][0],.25))}">${w}</tspan>`).join(' ');
+  const a=C.tag[0], mid='text-anchor="middle"';
+  const row=(s,y,z,at,col)=>{const k=out(p(t,at,.5));return g(T(s,159.5,y,z,`${mid} fill="${col}"`),`translate(0 ${(1-k)*12})`,k)};
+  return `<svg x="0" y="0" width="319" height="318.5" viewBox="0 0 319 318.5">${photo(2.49947,328.97/2.49947,36.54/2.49947,mix(1.012,1.09,out(p(t,49,11))),190,140)}</svg>`+
+  R(-1,318,321,252,NAVY)+`<text x="159.5" y="351" font-size="15.5" ${mid} fill="${SUN}">${spans}</text>`+
+  row('Connecting People',390,26.5,a,'#fff')+row('Through Properties',421,26.5,a+.75,'#fff')+
+  row(`${cfg.name}, ${cfg.ren.replace('[YOUR ','[')}`,457,16.5,a+1.5,'#fff')+row(cfg.agency,480,16.5,a+1.65,'#fff')+row(`WhatsApp ${cfg.whatsapp}`,503,16.5,a+1.8,'#fff');
+};
+function seek(t){
+  let h='';
+  for(let i=0;i<8;i++){
+    const s=START[i],e=START[i+1];
+    if(t<s-CUT/2||t>=e+CUT/2)continue;
+    // scenes push upward through each cut
+    const inn=i?io(p(t,s-CUT/2,CUT)):1, ex=i<7?io(p(t,e-CUT/2,CUT)):0;
+    h+=`<svg y="${(1-inn-ex)*567.12}" width="319" height="567.12" viewBox="0 0 319 567.12">${S[i](t)}</svg>`;
+  }
+  document.getElementById('v').innerHTML=h;
+}
+async function init(cues,config){C=cues;cfg=config;await document.fonts.load('700 20px PJ');const i=new Image();i.src='../assets/portrait.jpg';await i.decode();window._keep=i;seek(0)}
+</script>
